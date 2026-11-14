@@ -74,9 +74,20 @@ else:
 
 code = None
 while True:
-    choice = input("\n[l] learn  [s] send last code  [e] env  [q] quit > ").strip().lower()
+    choice = input("\n[l] learn  [s] send  [e] env  [r] rule on  [o] rule off  [q] quit > ").strip().lower()
     if choice == "q":
         break
+    if choice == "r":
+        if not code:
+            print("Learn a code first: the rule sends the last learned code.")
+            continue
+        thr = float(input("Fire when warmer than (C): "))
+        command(f"RULE,{round(thr * 10)},1," + code)
+        print("Rule set. Warm the DHT11 above that (hold it / breathe on it) and watch for 'rule FIRED'.")
+        continue
+    if choice == "o":
+        command("RULE,0,0,0")
+        continue
     if choice == "e":
         r = command("ENV")
         if r and r.startswith("ENV,"):
