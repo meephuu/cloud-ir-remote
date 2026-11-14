@@ -74,9 +74,15 @@ else:
 
 code = None
 while True:
-    choice = input("\n[l] learn  [s] send last code  [q] quit > ").strip().lower()
+    choice = input("\n[l] learn  [s] send last code  [e] env  [q] quit > ").strip().lower()
     if choice == "q":
         break
+    if choice == "e":
+        r = command("ENV")
+        if r and r.startswith("ENV,"):
+            t10, hum = r.split(",")[1:3]
+            print(f"Room: {int(t10) / 10:.1f} C, {hum} % humidity")
+        continue
     if choice == "l":
         print("Tap a remote button at the KY-022 within 10 s...")
         r = command("LEARN", timeout=12)

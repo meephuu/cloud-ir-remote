@@ -1,4 +1,4 @@
-# STM32 <-> ESP32 UART protocol (v0.2)
+# STM32 <-> ESP32 UART protocol (v0.3)
 
 - **Link:** USART1 on the STM32 (PA9 TX, PA10 RX) <-> Serial1 on the ESP32-S3 (GPIO18 RX, GPIO17 TX), 115200 baud, 8N1, common GND.
 - The STM32 accepts the **same commands on USART2** (the Nucleo's USB serial port), so either side can be tested from a terminal (Tera Term / Serial Monitor). A reply always goes back to the port the command came from.
@@ -19,8 +19,9 @@
 | `CODE,<n>,<t1>,...,<tn>` | Reply to `LEARN`: the captured code |
 | `ACK,SEND` | Reply to `SEND`, sent when the transmission has **finished** (~0.2 s for an air-con code) |
 | `ACK,CANCEL` | Reply to `CANCEL` |
-| `ENV,<temp_x10>,<hum>` | Periodic sensor reading, e.g. `ENV,285,62` *(coming with the DHT11 step)* |
-| `FIRED` | The automation rule sent its code *(coming later)* |
+| `ENV,<temp_x10>,<hum>` | DHT11 reading, e.g. `ENV,285,62` = 28.5 °C, 62 %. Sent **every 2 s on USART1** (ESP32) on its own, and as the reply to `ENV` on either port. |
+| `ACK,RULE` | Reply to `RULE` *(coming in step 5)* |
+| `FIRED` | The automation rule sent its code *(coming in step 5)* |
 
 ### Errors
 
@@ -31,6 +32,7 @@
 | `ERR,SEND,BUSY` | Still transmitting the previous code |
 | `ERR,SEND,FORMAT` | Bad `SEND` line (wrong count, non-numbers, n = 0 or > 600) |
 | `ERR,LINE,TOO_LONG` | Line longer than the STM32's 5000-byte buffer |
+| `ERR,ENV,NO_DATA` | `ENV` asked before the first good DHT11 reading |
 | `ERR,UNKNOWN` | Unknown command |
 
 ## ESP32 -> STM32
@@ -40,8 +42,9 @@
 | `PING` | Link check |
 | `LEARN` | Wait up to 10 s for one IR signal; reply `CODE,...` or `ERR,LEARN,...` |
 | `CANCEL` | Stop learning |
+| `ENV` | Reply with the latest `ENV,<temp_x10>,<hum>` now (handy for testing from a terminal) |
 | `SEND,<n>,<t1>,...,<tn>` | Transmit this IR code; reply `ACK,SEND` when done |
-| `RULE,<threshold_x10>,<0/1>,<n>,<t1>,...,<tn>` | Automation rule *(coming later)* |
+| `RULE,<threshold_x10>,<0/1>,<n>,<t1>,...,<tn>` | Automation rule; reply `ACK,RULE`. With the rule disabled: `RULE,<threshold_x10>,0,0` *(coming in step 5)* |
 
 ## Example session
 
