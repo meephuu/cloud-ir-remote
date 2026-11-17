@@ -5,6 +5,8 @@ Turn any infrared-controlled device (TV, projector, air-con, LED light) into a s
 > Final project for **2110366 Embedded System Laboratory**, Semester 1/2026,
 > Department of Computer Engineering, Chulalongkorn University
 
+**Website:** https://cloud-ir-remote-6b59c.web.app
+
 ## What it does
 
 - **Learn**: press "Learn new button" on the website, point a real remote at the device, and press a button. The STM32 records the raw IR signal and it is saved to the cloud under a name (e.g. "TV Power").
