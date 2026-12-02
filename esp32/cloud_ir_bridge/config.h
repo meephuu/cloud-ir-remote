@@ -19,7 +19,7 @@
 #define WIFI_RETRY_MS 5000
 
 // ---- Automation rule ----
-// The STM32 does not understand RULE yet (it answers ERR,UNKNOWN).
-// Set to 1 once stm32/ supports "RULE,<threshold_x10>,<0/1>,<n>,<t1>,...".
-#define FORWARD_RULE_TO_STM32 0
+// stm32/05_auto_rule supports "RULE,<threshold_x10>,<0/1>,<n>,<t1>,..." (replies ACK,RULE)
+// and reports FIRED when the rule sends its code. Set to 0 to keep the rule on the website only.
+#define FORWARD_RULE_TO_STM32 1
 #define RULE_POLL_MS 5000

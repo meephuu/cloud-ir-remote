@@ -175,7 +175,9 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     }
     r->len = 0;
     r->overflow = 0;
-  } else if (r->len < LINE_MAX - 1) {
+  } else if (c < 0x20 || c > 0x7E) {
+	    // ignore non-printable bytes, e.g. line noise while the ESP32 boots
+  }else if (r->len < LINE_MAX - 1) {
     r->buf[r->len++] = c;
   } else {
     r->overflow = 1;
